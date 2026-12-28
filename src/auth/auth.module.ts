@@ -7,11 +7,12 @@ import {JwtModule} from "@nestjs/jwt"
 @Module({
      imports:[
     JwtModule.registerAsync({
+      global: true,
       imports:[ConfigModule],
       inject: [ConfigService],
       useFactory: (config: ConfigService)=>({
         secret: config.getOrThrow<string>("JWT_SECRET"),
-        signOptions: {expiresIn: "15min"}
+        signOptions: {expiresIn: "15m"}
       })
     })
   ],
